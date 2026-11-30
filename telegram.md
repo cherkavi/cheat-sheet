@@ -1,6 +1,9 @@
 # Telegram 
 
 ## Telegram Bot
+* [cli client](https://github.com/sorokin-vladimir/tele/blob/main/scripts/install.sh)  
+  * for ubuntu just remove first 'set ' operator
+  * logs: `cat ~/.local/state/tele/tele.log`
 
 ### [Bot API](https://core.telegram.org/bots)
 * [create simple bot via BotFather](https://core.telegram.org/bots/tutorial)
