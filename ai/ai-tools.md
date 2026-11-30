@@ -134,7 +134,9 @@ pipx install git+https://github.com/zahidoverflow/perplexity-cli.git
   * [copilot SDK](https://github.com/github/copilot-sdk)
   * [copilot debug activation, copilot prompt log explanation](https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view#_agent-debug-log-panel)
 
-### photo/image generators
+### online photo/image/icon generators/creators
+* [ai icon generator](https://perchance.org/ai-icon-generator)
+* [ready icons, not a generated](https://iconscout.com/)
 * [generator of flash cards for learning](https://notegpt.io/ai-flashcard-maker)
 * https://firefly.adobe.com/generate/image
 * https://artlist.io/

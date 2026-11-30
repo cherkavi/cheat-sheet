@@ -249,3 +249,35 @@ sox -n dtmf-2.wav synth 0.1 sine 697 sine 1336 channels 1
 sox -n dtmf-3.wav synth 0.1 sine 697 sine 1477 channels 1
 ```
 
+## USB power control, usb on/off switcher
+
+### install power controller
+
+```sh
+## install 
+sudo install uhubctl
+
+## list of all devices 
+sudo uhubctl
+```
+possible good output
+```
+Current status for hub 1-5 [05e3:0610 USB2.0 Hub, USB 2.00, 4 ports, ppps]
+  Port 1: 0103 power enable connect [8087:0a2a]
+  Port 2: 0100 power
+  Port 3: 0100 power
+  Port 4: 0100 power
+```
+
+### usb power controller usage 
+manage devices 
+```sh
+# list of the range of devices
+sudo uhubctl -l 1-5
+
+# switch it OFF
+sudo uhubctl -l 1-5 -p 4 -a off
+
+# switch in ON
+sudo uhubctl -l 1-5 -p 4 -a on
+```
