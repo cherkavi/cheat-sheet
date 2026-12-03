@@ -71,8 +71,10 @@ function cheat-grep(){
 * [Command Line Interface Guidelines](https://github.com/cli-guidelines/cli-guidelines)
 
 ### editor
-* https://vscode.dev
-* https://code.visualstudio.com/
+* Visual Studio Code
+  * [Web version](https://vscode.dev)
+  * [IDE](https://code.visualstudio.com/)
+  * [IDE OpenSource](https://github.com/VSCodium)
 * https://lite-xl.com/
 * [editor colors](https://www.eggradients.com/cyan-colors)
 
