@@ -10,6 +10,13 @@ curl -fsSL https://opencode.ai/install | bash
 opencode run --quiet "Your prompt here"
 opencode run --format json "Your prompt here"
 
+opencode run "Fix the bug" --model anthropic/claude-... # pick a specific model
+opencode run "Fix the bug" --agent build                 # use a specific agent
+opencode run "Fix the bug" --thinking                   # include thinking blocks
+opencode run "Fix the bug" --file ./patch.diff         # attach a file/context
+opencode run "Fix the bug" --auto                      # auto-approve permissions
+opencode run "Fix the bug" --continue                  # continue last session
+
 opencode --print-logs --log-level DEBUG --quiet "are you online ?"
 ```
 
