@@ -14,6 +14,16 @@ curl http://127.0.0.1:11434/api/version
 journalctl -e -u ollama
 ollama --version
 ```
+## ollama service enable/disable
+```sh
+sudo systemctl enable --now ollama.service
+sudo systemctl disable --now ollama.service
+
+## check status of service 
+systemctl is-enabled ollama.service
+systemctl is-active ollama.service
+```
+
 
 ## [ollama models](https://ollama.com/library) 
 ### ollama list models 

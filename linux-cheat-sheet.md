@@ -74,6 +74,80 @@ sudo systemctl show myapp | grep Environment
 sudo cat /proc/$(systemctl show -p MainPID --value myapp)/environ | tr '\0' '\n'
 ```
 
+### system control via systectl
+| Unit Type     | Extension  | Purpose                                                                         | Primary Use Case                                                                          |
+| :----         | :----      | :----                                                                           | :----                                                                                     |
+| **Service**   | .service   | Runs and supervises background daemons or one-off scripts.                      | Web servers (nginx.service), databases, custom apps.                                      |
+| **Timer**     | .timer     | Triggers other units (usually .service) based on time or monotonic events.      | Replacing cron jobs for backups, log cleanup, or periodic scripts.                        |
+| **Socket**    | .socket    | Listens on a network port, Unix socket, or FIFO and starts a service on demand. | Socket activation (e.g., starting docker.service or sshd only when a connection arrives). |
+| **Target**    | .target    | Groups multiple units together to synchronize boot states.                      | Replacing SysV runlevels (e.g., multi-user.target for CLI, graphical.target for GUI).     |
+| **Mount**     | .mount     | Controls a filesystem mount point.                                              | Mounting network shares (NFS/SMB) or disk partitions with dependency ordering.            |
+| **Automount** | .automount | Automatically mounts a filesystem when its path is first accessed.              | Delaying heavy network mounts until a user or app actually opens the directory.           |
+| **Path**      | .path      | Watches files or directories for changes and triggers a unit.                   | Triggering a processor script whenever a file is dropped into an /incoming folder.        |
+| **Device**    | .device    | Exposes kernel/udev hardware devices to systemd.                                | Making a service wait until a specific USB drive or network card is initialized.          |
+| **Slice**     | .slice     | Manages hierarchical resource limits (CPU, RAM, I/O) via cgroups.               | Isolating container or user workloads so one group cannot starve the host.                |
+| **Scope**     | .scope     | Manages externally created processes (not started by systemd).                  | Grouping user login sessions or container processes spawned by a runtime.                 |
+| **Swap**      | .swap      | Manages swap partitions or swap files.                                          | Enabling/disabling virtual memory space at boot or dynamically.                           |
+
+| Task                          | Command                                              | Notes                                                                                             |
+| :----                         | :----                                                | :----                                                                                             |
+| **Start / Stop now**          | systemctl start \<unit\> systemctl stop \<unit\>     | Affects the current runtime session only.                                                         |
+| **Restart / Reload**          | systemctl restart \<unit\> systemctl reload \<unit\> | restart kills and starts; reload refreshes config without dropping connections.                   |
+| **Enable / Disable at boot**  | systemctl enable \<unit\> systemctl disable \<unit\> | Creates/removes symlinks in target wants directories. Add \--now to also start/stop immediately.  |
+| **Mask / Unmask**             | systemctl mask \<unit\> systemctl unmask \<unit\>    | Links unit to /dev/null so it cannot be started manually or as a dependency.                      |
+| **Check Status & Logs**       | systemctl status \<unit\>                            | Shows active state, PID, memory usage, and recent journald log lines.                             |
+| **List Active Units**         | systemctl list-units \--type=\<type\>                | Omit \--type to see all active units; add \--all to include inactive/failed ones.                 |
+| **List Installed Unit Files** | systemctl list-unit-files \--type=\<type\>           | Shows whether units are enabled, disabled, static, or masked.                                     |
+| **List Timers ("Jobs")**      | systemctl list-timers \--all                         | Displays next run time, time left, last run time, and the .service each timer triggers.           |
+| **Inspect Configuration**     | systemctl cat \<unit\>                               | Prints the full unit file and any drop-in overrides.                                              |
+| **Edit / Override Unit**      | systemctl edit \<unit\>                              | Creates a safe override snippet in /etc/systemd/system/\<unit\>.d/ without touching vendor files. |
+| **Reload Unit Definitions**   | systemctl daemon-reload                              | Required after creating or manually editing any unit file on disk.                                |
+| **Find Failed Units**         | systemctl \--failed                                  | Quickly lists every unit across all types that crashed or failed to start.                        |
+
+#### service with docker container, service dockerized app
+```text
+[Unit]
+Description=Python app 
+After=docker.service
+Requires=docker.service
+
+[Service]
+TimeoutStartSec=5
+Restart=always
+ExecStartPre=-/usr/bin/docker stop app
+ExecStartPre=-/usr/bin/docker rm app
+ExecStart=/usr/bin/docker run \
+    --env-file /home/user/.env.app \
+    --name app \
+    --publish 5001:5001 \
+    appauth
+ExecStop=/usr/bin/docker stop app
+
+[Install]
+WantedBy=multi-user.target
+```
+
+managing services
+```sh
+# alternative of chkconfig
+# alternative of sysv-rc-conf
+
+# list all services, service list 
+systemctl --all
+systemctl list-units --type=service --all
+
+# in case of any changes in service file 
+systemctl enable YOUR_SERVICE_NAME
+
+systemctl start YOUR_SERVICE_NAME
+systemctl status YOUR_SERVICE_NAME
+systemctl daemon-reload YOUR_SERVICE_NAME
+systemctl stop YOUR_SERVICE_NAME
+```
+
+
+
+
 ### retrieve human readable information from binary files
 ```sh
 strings /usr/share/teams/libEGL.so | grep git
@@ -1129,49 +1203,7 @@ KillMode=process
 WantedBy=multi-user.target
 ```
 
-#### service with docker container, service dockerized app
-```text
-[Unit]
-Description=Python app 
-After=docker.service
-Requires=docker.service
-
-[Service]
-TimeoutStartSec=5
-Restart=always
-ExecStartPre=-/usr/bin/docker stop app
-ExecStartPre=-/usr/bin/docker rm app
-ExecStart=/usr/bin/docker run \
-    --env-file /home/user/.env.app \
-    --name app \
-    --publish 5001:5001 \
-    appauth
-ExecStop=/usr/bin/docker stop app
-
-[Install]
-WantedBy=multi-user.target
-```
-
-managing services
-```sh
-# alternative of chkconfig
-# alternative of sysv-rc-conf
-
-# list all services, service list 
-systemctl --all
-systemctl list-units --type=service --all
-
-# in case of any changes in service file 
-systemctl enable YOUR_SERVICE_NAME
-
-systemctl start YOUR_SERVICE_NAME
-systemctl status YOUR_SERVICE_NAME
-systemctl daemon-reload YOUR_SERVICE_NAME
-systemctl stop YOUR_SERVICE_NAME
-```
-
-
-reset X-server, re-start xserver, reset linux gui
+### reset X-server, re-start xserver, reset linux gui
 ubuntu only
 ```
 Ctrl-Alt-F1
@@ -1641,6 +1673,7 @@ sudo extundelete /dev/sda2 --restore-file /home/my-user/1000042.heic
 ```
 
 ### cron
+> alternative - systemctl timer 
 **You have to escape the % signs with \%**
 where is file located
 ```sh
