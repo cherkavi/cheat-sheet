@@ -1,6 +1,7 @@
 # [Migration to AWS](https://aws.amazon.com/cloud-migration/how-to-migrate/)
 * [TSO, Migration evaluation](https://aws.amazon.com/migration-evaluator/)
 * [System Manager, System Manager Agent](https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent.html)
+* [Migration tool AWS Transform](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html)
 
 ## [Migration strategies](https://aws.amazon.com/blogs/enterprise-strategy/6-strategies-for-migrating-applications-to-the-cloud/)
 > evaluate->make plans->test plans->reformat plan->test plan->performing
