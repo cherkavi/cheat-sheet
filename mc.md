@@ -28,7 +28,7 @@
 | Ctrl-\     |       directory HotList
 | Alt-!      |       ???
 ||
-| Alt-s      |       Incremental search (Alt-s again to jump to next occurence)
+| Alt-s      |       Incremental search (Alt-s again to jump to next occurrence)
 | Ctrl-s     |       Incremental search (Alt-s again to jump to next occurence)
 | Alt-Shift- ?      |       file search
 ||
