@@ -140,6 +140,7 @@ configuration precedence:
 1. `--profile` in command
    ```sh
    aws configure list-profiles
+   echo $AWS_PROFILE
    aws s3 ls --profile $AWS_PROFILE
    ```
 2. [env variables](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html)
