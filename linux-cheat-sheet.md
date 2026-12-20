@@ -1183,26 +1183,6 @@ KillMode=process
 WantedBy=multi-user.target
 ```
 
-#### ngrok
-```
-Description=GIVE_YOUR_SERVICE_A_DESCRIPTION
-
-Wants=network.target
-After=syslog.target network-online.target
-
-[Service]
-User=my_own_user
-Group=my_own_user
-Type=simple
-ExecStart=/snap/ngrok/53/ngrok --authtoken aaabbbcccddd  tcp 22
-Restart=on-failure
-RestartSec=10
-KillMode=process
-
-[Install]
-WantedBy=multi-user.target
-```
-
 ### reset X-server, re-start xserver, reset linux gui
 ubuntu only
 ```
@@ -3103,6 +3083,7 @@ sudo ifdown lo && sudo ifup lo
 ```sh
 sudo service network-manager restart
 ```
+
 ### vpn connection, connect to network
 ```sh
 # status of all connections
@@ -3110,6 +3091,35 @@ nmcli d
 nmcli connection
 nmcli connection up id {name from previous command}
 nmcli connection down id {name of connection}
+```
+
+### tailscale - private VPN 
+* [all machines](https://console.tailscale.com/admin/machines)
+* [add new machine](https://console.tailscale.com/admin/machines/new-linux)
+* alternatives:
+  * zerotier
+  * cloudflare tunnel
+  * twingate
+  * hadscale
+
+### ngrok - public url for your single port 
+```
+Description=GIVE_YOUR_SERVICE_A_DESCRIPTION
+
+Wants=network.target
+After=syslog.target network-online.target
+
+[Service]
+User=my_own_user
+Group=my_own_user
+Type=simple
+ExecStart=/snap/ngrok/53/ngrok --authtoken aaabbbcccddd  tcp 22
+Restart=on-failure
+RestartSec=10
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target
 ```
 
 ### connect to wifi
