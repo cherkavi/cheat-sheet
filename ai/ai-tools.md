@@ -110,6 +110,9 @@ curl -sL https://raw.githubusercontent.com/plyght/cohere-cli/main/install.sh | b
 pipx install git+https://github.com/zahidoverflow/perplexity-cli.git
 ```
 
+### [kiro](https://kiro.dev)
+orchestrator
+
 ## Online AI Tools, ready to use prompts
 
 ### chat bots 
